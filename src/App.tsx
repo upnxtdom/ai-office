@@ -5,6 +5,7 @@ import { displayState, stateInfo } from './lib/status'
 import { officeClock, openDuration } from './lib/time'
 import { Card, type DeskSelection } from './office/Card'
 import { Floor } from './office/Floor'
+import { PhoneLayout } from './office/PhoneLayout'
 import { OrgChart } from './office/OrgChart'
 import { Sidebar } from './office/Sidebar'
 import { TopBar, type View } from './office/TopBar'
@@ -68,6 +69,13 @@ export function App({ config }: { config: OfficeConfig }) {
     return () => { window.clearInterval(interval); window.clearTimeout(timer.current); window.removeEventListener('keydown', onKey) }
   }, [toggleRec])
 
+  useEffect(() => {
+    const narrow = matchMedia('(max-width: 640px)')
+    const onResize = () => { if (!narrow.matches) setView(current => current === 'Org chart' ? current : 'Floor') }
+    narrow.addEventListener('change', onResize)
+    return () => narrow.removeEventListener('change', onResize)
+  }, [])
+
   function playFun(name: FunName) {
     window.clearTimeout(timer.current)
     setFun({ name, start: performance.now() })
@@ -80,7 +88,7 @@ export function App({ config }: { config: OfficeConfig }) {
     const next = { agent, anchor: trigger.getBoundingClientRect(), trigger, pinned }
     setSelection(previous => previous?.pinned && !pinned ? previous : next)
   }
-  function changeView(next: View) { setSelection(undefined); setView(next) }
+  function changeView(next: View) { setSelection(undefined); setView(next); window.scrollTo(0, 0) }
 
   return <div className={`shell${recording ? ' recording' : ''}`}>
     <TopBar name={name} view={view} onView={changeView} night={!day} onLight={() => { setLight(day ? 'night' : 'day'); updateQuery('time', day ? 'night' : 'day') }}
@@ -121,6 +129,8 @@ export function App({ config }: { config: OfficeConfig }) {
         {!recording && <Sidebar states={Object.values(states)} entries={entries} now={now} timezone={timezone} recording={recording} fun={fun} onFun={playFun} />}
       </div>}
       {view === 'Org chart' && <OrgChart config={config} />}
+      <PhoneLayout view={view} onView={changeView} states={Object.values(states)} entries={entries} now={now} timezone={timezone}
+        recording={recording} fun={fun} onFun={name => { changeView('Floor'); playFun(name) }} />
     </main>
     {fun && <div className="fun-toast" role="status">{fun.name === 'Audit' ? '🔎 The archive checked out.' : fun.name === 'Lights out' ? '☾ Quiet on the floor' : fun.name}</div>}
     {selection && <Card selection={selection} record={records[selection.agent.id]} state={states[selection.agent.id]} now={now} recording={recording} close={() => setSelection(undefined)} />}
