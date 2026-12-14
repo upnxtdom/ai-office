@@ -3,5 +3,9 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "functions": {"api/**/*.ts": {"includeFiles": "{office.config.json,examples/**/*.json,public/status.json}"}}
+  "functions": {
+    "api/**/*.ts": {
+      "includeFiles": "{office.config.json,examples/**/*.json,public/status.json}"
+    }
+  }
 }

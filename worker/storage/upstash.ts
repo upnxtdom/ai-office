@@ -1,6 +1,6 @@
-import { recordSchema } from '../../src/lib/status.ts'
-import { minute, rateKeys } from '../ratelimit.ts'
-import { recordKey, type Commit, type Storage } from './types.ts'
+import { recordSchema } from "../../src/lib/status.ts";
+import { minute, rateKeys } from "../ratelimit.ts";
+import { recordKey, type Commit, type Storage } from "./types.ts";
 
 const commitScript = `
 local now = tonumber(ARGV[1])
@@ -41,41 +41,74 @@ for i, record in ipairs(records) do
   redis.call('SET', KEYS[#entries + i], cjson.encode(record))
 end
 return cjson.encode({ records = records })
-`
+`;
 
-export function upstashStorage(url: string, token: string, ids: string[]): Storage & { commit: Commit } {
-  const endpoint = new URL(url)
-  if (endpoint.protocol !== 'https:' && !['127.0.0.1', 'localhost'].includes(endpoint.hostname)) {
-    throw new Error('Upstash REST requires HTTPS.')
+export function upstashStorage(
+  url: string,
+  token: string,
+  ids: string[],
+): Storage & { commit: Commit } {
+  const endpoint = new URL(url);
+  if (
+    endpoint.protocol !== "https:" &&
+    !["127.0.0.1", "localhost"].includes(endpoint.hostname)
+  ) {
+    throw new Error("Upstash REST requires HTTPS.");
   }
   async function command<T>(...args: (string | number)[]): Promise<T> {
     const response = await fetch(endpoint, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify(args), signal: AbortSignal.timeout(5000),
-    })
-    if (!response.ok) throw new Error('Upstash storage unavailable.')
-    const payload: { result: T; error?: string } = await response.json()
-    if (payload.error) throw new Error('Upstash command failed.')
-    return payload.result
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(args),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) throw new Error("Upstash storage unavailable.");
+    const payload: { result: T; error?: string } = await response.json();
+    if (payload.error) throw new Error("Upstash command failed.");
+    return payload.result;
   }
   return {
     async get(id) {
-      const value = await command<string | null>('GET', recordKey(id))
-      return value === null ? undefined : recordSchema.parse(JSON.parse(value))
+      const value = await command<string | null>("GET", recordKey(id));
+      return value === null ? undefined : recordSchema.parse(JSON.parse(value));
     },
-    async put(id, record) { await command('SET', recordKey(id), JSON.stringify(record)) },
+    async put(id, record) {
+      await command("SET", recordKey(id), JSON.stringify(record));
+    },
     async list() {
-      if (!ids.length) return []
-      const values = await command<(string | null)[]>('MGET', ...ids.map(recordKey))
-      return values.flatMap(value => value === null ? [] : [recordSchema.parse(JSON.parse(value))])
+      if (!ids.length) return [];
+      const values = await command<(string | null)[]>(
+        "MGET",
+        ...ids.map(recordKey),
+      );
+      return values.flatMap((value) =>
+        value === null ? [] : [recordSchema.parse(JSON.parse(value))],
+      );
     },
     async commit(tokenId, updates) {
-      const entries = rateKeys(tokenId, updates)
-      const keys = [...entries.map(entry => `office:rate:${entry.key}`), ...updates.map(update => recordKey(update.agent))]
-      const result = JSON.parse(await command<string>('EVAL', commitScript, keys.length, ...keys,
-        Date.now(), minute, JSON.stringify(entries), JSON.stringify(updates)))
-      if (typeof result.retryAfter === 'number') return { retryAfter: result.retryAfter }
-      return { records: recordSchema.array().parse(result.records) }
+      const entries = rateKeys(tokenId, updates);
+      const keys = [
+        ...entries.map((entry) => `office:rate:${entry.key}`),
+        ...updates.map((update) => recordKey(update.agent)),
+      ];
+      const result = JSON.parse(
+        await command<string>(
+          "EVAL",
+          commitScript,
+          keys.length,
+          ...keys,
+          Date.now(),
+          minute,
+          JSON.stringify(entries),
+          JSON.stringify(updates),
+        ),
+      );
+      if (typeof result.retryAfter === "number")
+        return { retryAfter: result.retryAfter };
+      return { records: recordSchema.array().parse(result.records) };
     },
-  }
+  };
 }

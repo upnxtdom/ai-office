@@ -14,13 +14,13 @@ curl -s -m 5 -X POST "$OFFICE_URL/api/status" -H "Authorization: Bearer $OFFICE_
 
 Replace the desk ID and the state/message placeholders. Replace Dom with the owner of your office if applicable.
 
-| Tool | Instruction location |
-| --- | --- |
-| Claude Code | Project `CLAUDE.md` or user `~/.claude/CLAUDE.md` |
-| Codex | Project `AGENTS.md` or user `~/.codex/AGENTS.md` |
-| Cursor | `.cursor/rules/office.mdc` |
+| Tool                       | Instruction location                                                          |
+| -------------------------- | ----------------------------------------------------------------------------- |
+| Claude Code                | Project `CLAUDE.md` or user `~/.claude/CLAUDE.md`                             |
+| Codex                      | Project `AGENTS.md` or user `~/.codex/AGENTS.md`                              |
+| Cursor                     | `.cursor/rules/office.mdc`                                                    |
 | ChatGPT or Claude Projects | Custom instructions, plus a [relay](relay.md) if the agent lacks shell access |
-| Other shell-capable agents | System instructions or the workspace rules file |
+| Other shell-capable agents | System instructions or the workspace rules file                               |
 
 ## Report from a terminal
 
