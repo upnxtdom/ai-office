@@ -28,7 +28,7 @@ Open [the local demo](http://127.0.0.1:5173/?demo=1). For local reporting, save 
 
 ```sh
 umask 077
-printf '%s\n' "OFFICE_WRITE_TOKEN=$(openssl rand -hex 24)" > .dev.vars
+(set -C; printf '%s\n' "OFFICE_WRITE_TOKEN=$(openssl rand -hex 24)" > .dev.vars)
 ```
 
 If `.dev.vars` already exists, keep its token and restart the server. Open [the live floor](http://127.0.0.1:5173/) to see real reports. Vite stores them in `.data/status.json`.

@@ -32,7 +32,7 @@ To switch rosters, run `OFFICE_CONFIG=examples/caldwell-hq.json npx wrangler dep
 
 ```sh
 umask 077
-printf '%s\n' "OFFICE_WRITE_TOKEN=$(openssl rand -hex 24)" > .dev.vars
+(set -C; printf '%s\n' "OFFICE_WRITE_TOKEN=$(openssl rand -hex 24)" > .dev.vars)
 npm run worker:dev
 ```
 

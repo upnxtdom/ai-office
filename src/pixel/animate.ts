@@ -30,13 +30,9 @@ export type Scene = {
 type Painter = (now: number) => void;
 const painters = new Set<Painter>();
 let raf: number | undefined;
-let lastFrame = 0;
 
 function tick(now: number) {
-  if (!document.hidden && now - lastFrame >= 65) {
-    lastFrame = now;
-    painters.forEach((paint) => paint(now));
-  }
+  if (!document.hidden) painters.forEach((paint) => paint(now));
   raf = painters.size ? requestAnimationFrame(tick) : undefined;
 }
 
@@ -89,10 +85,32 @@ export function makePainter(
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const [, , , rug, accent, desk] = palettes[room.theme];
   let previousDay: boolean | undefined;
+  let previousScene: Scene | undefined;
+  let previousPose = -1;
+  let wasMoving = false;
 
   return (now: number) => {
-    const { states, pulses, day, fun, speed } = scene();
+    const current = scene();
+    const { states, pulses, day, fun, speed } = current;
     const frame = reduced.matches ? 1 : Math.floor((now * speed) / 140);
+    const moving =
+      !reduced.matches &&
+      (fun?.name === "Party" ||
+        fun?.name === "Ship it" ||
+        states.some(
+          (state, index) =>
+            state === "done" && (now - pulses[index]) * speed < 1050,
+        ));
+    if (
+      current === previousScene &&
+      frame === previousPose &&
+      !moving &&
+      !wasMoving
+    )
+      return;
+    previousScene = current;
+    previousPose = frame;
+    wasMoving = moving;
     if (previousDay !== day) {
       roomBackground(backdropCtx, room, agents, day);
       previousDay = day;
