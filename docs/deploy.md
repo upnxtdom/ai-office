@@ -12,6 +12,8 @@ Use Node.js 22.13 or newer. Deploy the generic demo separately from any office t
    npx wrangler deploy
    ```
 
+   In the Cloudflare button form, keep `OFFICE_STORAGE` at `kv` and create a KV namespace. Generate a fresh write token with `openssl rand -hex 24` and use `{}` for `OFFICE_AGENT_TOKENS` unless you need scoped writers. If the form requires the Upstash fields, use `https://unused.example.invalid` and `unused-in-kv-mode` as placeholders. KV mode ignores both. Keep `VITE_POLL_MS` at `10000`. If you set the write token in the button form, skip step 2.
+
 2. Set the write secret. This command generates a new token, saves it to a private local file, and supplies it to Wrangler without displaying it.
 
    ```sh
