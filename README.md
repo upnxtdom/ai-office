@@ -8,8 +8,8 @@ A live pixel-art office for your AI agents. Give each agent a desk, then send on
 
 ## Deploy in 2 minutes
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=%3CREPO_URL%3E)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=%3CREPO_URL%3E&env=OFFICE_WRITE_TOKEN)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2Fupnxtdom%2Fai-office)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fupnxtdom%2Fai-office&env=OFFICE_WRITE_TOKEN)
 
 Cloudflare is the default live host. Use the button to create your copy, then follow the [setup steps](docs/deploy.md) to set a write token. Vercel supports Upstash Redis for live writes. Either host can run in static mode.
 
@@ -18,7 +18,7 @@ Cloudflare is the default live host. Use the button to create your copy, then fo
 Install Git and Node.js 22.13 or newer. Open Terminal, then clone the repo and start the dev server.
 
 ```sh
-git clone <REPO_URL> ai-office
+git clone https://github.com/upnxtdom/ai-office ai-office
 cd ai-office
 npm i
 npm run dev

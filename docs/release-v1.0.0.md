@@ -6,4 +6,4 @@
 - Cloudflare KV, Vercel with Upstash, local file storage, and a static JSON option.
 - A recording mode with approved text and a scripted demo for filming.
 
-Start with the [README](../README.md) to run locally or choose a host. The project is licensed under MIT.
+Start with the [README](https://github.com/upnxtdom/ai-office#readme) to run locally or choose a host. The project is licensed under MIT.

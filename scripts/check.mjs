@@ -79,15 +79,29 @@ try {
         .filter(Boolean)
     : publicTree();
   for (const file of new Set(files)) {
-    if (configs.has(file) || !existsSync(file) || !lstatSync(file).isFile())
-      continue;
     if (file.split("/").some(skipName)) {
       findings.push(`${file} is tracked despite being reserved for local data`);
       continue;
     }
-    scan(file, readFileSync(file).toString("utf8"));
+    if (configs.has(file) || !existsSync(file)) continue;
+    const stat = lstatSync(file);
+    if (stat.isSymbolicLink()) {
+      findings.push(`${file} is a tracked or unignored symlink`);
+      continue;
+    }
+    if (stat.isFile()) scan(file, readFileSync(file).toString("utf8"));
   }
   if (process.argv.includes("--history") && hasGit) {
+    const historyPaths = git("log", "--all", "--format=", "--name-only", "-z");
+    for (const file of new Set(
+      historyPaths
+        .split("\0")
+        .map((path) => path.trim())
+        .filter(Boolean),
+    )) {
+      if (file.split("/").some(skipName))
+        findings.push(`Git history contains reserved path ${file}`);
+    }
     scan(
       "Git patches",
       git("log", "--all", "-p", "--format=", "--no-color", "--no-ext-diff"),
