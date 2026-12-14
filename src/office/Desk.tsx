@@ -15,7 +15,7 @@ export function Desk({ agent, state, x, y, height, owner, matched, muted, onOpen
   return <button type="button" className={`desk desk-${state}${matched ? ' matched' : ''}${muted ? ' muted' : ''}`}
     aria-label={`${agent.name}, ${info.label}`} aria-haspopup={onOpen ? 'dialog' : undefined}
     disabled={muted} onClick={onOpen} onMouseEnter={onHover} onMouseLeave={onLeave}
-    style={{ left: `${x / roomWidth * 100}%`, top: `${(y - 28) / height * 100}%`, '--state': info.color } as CSSProperties}>
+    style={{ left: `${x / roomWidth * 100}%`, top: `${(y - 28) / height * 100}%`, "--desk-height": `${52 / height * 100}%`, '--state': info.color } as CSSProperties}>
     {signal[state] && <span className="desk-signal" aria-hidden="true">{signal[state]}</span>}
     <span className="desk-chip"><span className="desk-state" aria-hidden="true">{info.icon}</span>{agent.label}</span>
   </button>
