@@ -1,0 +1,6 @@
+dist/
+output/
+.data/
+.wrangler/
+docs-private/
+package-lock.json

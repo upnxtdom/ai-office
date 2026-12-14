@@ -1,0 +1,240 @@
+{
+  "office": {
+    "name": "Caldwell HQ",
+    "owner": "Dom",
+    "timezone": "America/Los_Angeles"
+  },
+  "departments": [
+    {
+      "id": "command",
+      "name": "Command Center",
+      "theme": "penthouse"
+    },
+    {
+      "id": "build",
+      "name": "Build Workshop",
+      "theme": "workshop"
+    },
+    {
+      "id": "strategy",
+      "name": "Strategy Lounge",
+      "theme": "lounge"
+    },
+    {
+      "id": "content",
+      "name": "Content Studio",
+      "theme": "studio"
+    },
+    {
+      "id": "research",
+      "name": "Research Lab",
+      "theme": "lab",
+      "props": [
+        {
+          "label": "Client Hunter",
+          "type": "terminal"
+        }
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "Operations",
+      "theme": "office"
+    },
+    {
+      "id": "trading",
+      "name": "Trading Floor",
+      "theme": "trading"
+    },
+    {
+      "id": "closet",
+      "name": "Storage Closet",
+      "theme": "closet"
+    }
+  ],
+  "agents": [
+    {
+      "id": "dom",
+      "name": "Dom",
+      "dept": "command",
+      "label": "Dom",
+      "role": "CEO. Only one who decides, sells or trades",
+      "avatar": {
+        "color": "#f2aa75",
+        "accessory": "glasses"
+      },
+      "demoState": "waiting",
+      "human": true
+    },
+    {
+      "id": "grok-bot",
+      "name": "Grok Bot",
+      "dept": "command",
+      "label": "Grok Bot",
+      "role": "Chief of staff: briefs, routines, runs the AI team",
+      "avatar": {
+        "color": "#6dd9b1",
+        "accessory": "antenna"
+      },
+      "demoState": "working",
+      "reportsTo": "dom"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "dept": "build",
+      "label": "Claude",
+      "role": "Heavy builds and video edits",
+      "avatar": {
+        "color": "#9da7fe",
+        "accessory": "cap"
+      },
+      "demoState": "working",
+      "reportsTo": "grok-bot"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "dept": "build",
+      "label": "Codex",
+      "role": "Code, site builds, publishing, reviews",
+      "avatar": {
+        "color": "#75c9f5",
+        "accessory": "headphones"
+      },
+      "demoState": "done",
+      "reportsTo": "grok-bot"
+    },
+    {
+      "id": "muse",
+      "name": "Muse",
+      "dept": "strategy",
+      "label": "Muse",
+      "role": "Strategy partner: Notion, scorecards, research digests",
+      "avatar": {
+        "color": "#d5a3f3",
+        "accessory": "bow"
+      },
+      "demoState": "done",
+      "reportsTo": "grok-bot"
+    },
+    {
+      "id": "duet",
+      "name": "Claude Duet",
+      "dept": "strategy",
+      "label": "Claude Duet",
+      "role": "Challenger and spec writer, Sunday red-team",
+      "avatar": {
+        "color": "#f3c881",
+        "accessory": "glasses"
+      },
+      "demoState": "waiting",
+      "reportsTo": "grok-bot"
+    },
+    {
+      "id": "content-producer",
+      "name": "Content Producer",
+      "dept": "content",
+      "label": "Content Producer",
+      "role": "Titles, thumbnail briefs, tracked links",
+      "avatar": {
+        "color": "#f19eae",
+        "accessory": "headphones"
+      },
+      "demoState": "working",
+      "reportsTo": "grok-bot"
+    },
+    {
+      "id": "graphic-designer",
+      "name": "Graphic Designer",
+      "dept": "content",
+      "label": "Graphic Designer",
+      "role": "X graphics, carousels, quote cards",
+      "avatar": {
+        "color": "#b397fa",
+        "accessory": "cap"
+      },
+      "demoState": "done",
+      "reportsTo": "grok-bot"
+    },
+    {
+      "id": "rnd",
+      "name": "R&D",
+      "dept": "research",
+      "label": "R&D",
+      "role": "Demand tests, on-demand research",
+      "avatar": {
+        "color": "#8ed4bb",
+        "accessory": "antenna"
+      },
+      "demoState": "idle",
+      "reportsTo": "grok-bot"
+    },
+    {
+      "id": "coo",
+      "name": "COO",
+      "dept": "ops",
+      "label": "COO",
+      "role": "Record-keeper: archive, scorecard, money tracker",
+      "avatar": {
+        "color": "#f0b574",
+        "accessory": "glasses"
+      },
+      "demoState": "done",
+      "reportsTo": "grok-bot"
+    },
+    {
+      "id": "slack-manager",
+      "name": "Slack Manager",
+      "dept": "ops",
+      "label": "Slack Manager",
+      "role": "Runs #hq, task board, stall watchdog",
+      "avatar": {
+        "color": "#9edbf0",
+        "accessory": "headphones"
+      },
+      "demoState": "working",
+      "reportsTo": "grok-bot"
+    },
+    {
+      "id": "trading-coach",
+      "name": "Trading Coach",
+      "dept": "trading",
+      "label": "Trading Coach",
+      "role": "Session check, journal check, lights-out",
+      "avatar": {
+        "color": "#89d4a6",
+        "accessory": "cap"
+      },
+      "demoState": "waiting",
+      "reportsTo": "grok-bot"
+    },
+    {
+      "id": "time-auditor",
+      "name": "Time Auditor",
+      "dept": "closet",
+      "label": "Time Auditor",
+      "role": "Retired Dec 6",
+      "avatar": {
+        "color": "#aaa5ba",
+        "accessory": "none"
+      },
+      "demoState": "archived",
+      "archived": true
+    },
+    {
+      "id": "dot-junior",
+      "name": "Dot Junior",
+      "dept": "closet",
+      "label": "Dot Junior",
+      "role": "Role unknown",
+      "avatar": {
+        "color": "#c3bbc9",
+        "accessory": "none"
+      },
+      "demoState": "archived",
+      "archived": true,
+      "placeholder": true
+    }
+  ]
+}

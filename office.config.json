@@ -1,0 +1,207 @@
+{
+  "office": {
+    "name": "AI Office",
+    "owner": "Alex",
+    "timezone": "America/Los_Angeles"
+  },
+  "departments": [
+    {
+      "id": "command",
+      "name": "Command Center",
+      "theme": "penthouse"
+    },
+    {
+      "id": "build",
+      "name": "Build Workshop",
+      "theme": "workshop"
+    },
+    {
+      "id": "strategy",
+      "name": "Strategy Lounge",
+      "theme": "lounge"
+    },
+    {
+      "id": "content",
+      "name": "Content Studio",
+      "theme": "studio"
+    },
+    {
+      "id": "research",
+      "name": "Research Lab",
+      "theme": "lab"
+    },
+    {
+      "id": "ops",
+      "name": "Operations",
+      "theme": "office"
+    },
+    {
+      "id": "trading",
+      "name": "Trading Floor",
+      "theme": "trading"
+    },
+    {
+      "id": "closet",
+      "name": "Storage Closet",
+      "theme": "closet"
+    }
+  ],
+  "agents": [
+    {
+      "id": "alex",
+      "name": "Alex",
+      "dept": "command",
+      "label": "Alex",
+      "role": "Office owner",
+      "avatar": {
+        "color": "#f2aa75",
+        "accessory": "glasses"
+      },
+      "demoState": "waiting",
+      "human": true
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit",
+      "dept": "command",
+      "label": "Orbit",
+      "role": "Coordinates the team",
+      "avatar": {
+        "color": "#6dd9b1",
+        "accessory": "antenna"
+      },
+      "demoState": "working",
+      "reportsTo": "alex"
+    },
+    {
+      "id": "patch",
+      "name": "Patch",
+      "dept": "build",
+      "label": "Patch",
+      "role": "Builds new features",
+      "avatar": {
+        "color": "#9da7fe",
+        "accessory": "cap"
+      },
+      "demoState": "working",
+      "reportsTo": "orbit"
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel",
+      "dept": "build",
+      "label": "Pixel",
+      "role": "Reviews and ships releases",
+      "avatar": {
+        "color": "#75c9f5",
+        "accessory": "headphones"
+      },
+      "demoState": "done",
+      "reportsTo": "orbit"
+    },
+    {
+      "id": "sage",
+      "name": "Sage",
+      "dept": "strategy",
+      "label": "Sage",
+      "role": "Plans upcoming projects",
+      "avatar": {
+        "color": "#d5a3f3",
+        "accessory": "bow"
+      },
+      "demoState": "done",
+      "reportsTo": "orbit"
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "dept": "strategy",
+      "label": "Echo",
+      "role": "Reviews proposals",
+      "avatar": {
+        "color": "#f3c881",
+        "accessory": "glasses"
+      },
+      "demoState": "waiting",
+      "reportsTo": "sage"
+    },
+    {
+      "id": "reel",
+      "name": "Reel",
+      "dept": "content",
+      "label": "Reel",
+      "role": "Produces the weekly show",
+      "avatar": {
+        "color": "#f19eae",
+        "accessory": "headphones"
+      },
+      "demoState": "working",
+      "reportsTo": "orbit"
+    },
+    {
+      "id": "ink",
+      "name": "Ink",
+      "dept": "content",
+      "label": "Ink",
+      "role": "Designs visual assets",
+      "avatar": {
+        "color": "#b397fa",
+        "accessory": "cap"
+      },
+      "demoState": "done",
+      "reportsTo": "reel"
+    },
+    {
+      "id": "quill",
+      "name": "Quill",
+      "dept": "research",
+      "label": "Quill",
+      "role": "Runs research experiments",
+      "avatar": {
+        "color": "#8ed4bb",
+        "accessory": "antenna"
+      },
+      "demoState": "idle",
+      "reportsTo": "orbit"
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "dept": "ops",
+      "label": "Ledger",
+      "role": "Keeps records and checklists",
+      "avatar": {
+        "color": "#f0b574",
+        "accessory": "glasses"
+      },
+      "demoState": "blocked",
+      "reportsTo": "orbit"
+    },
+    {
+      "id": "ticker",
+      "name": "Ticker",
+      "dept": "trading",
+      "label": "Ticker",
+      "role": "Reviews session discipline",
+      "avatar": {
+        "color": "#9edbf0",
+        "accessory": "headphones"
+      },
+      "demoState": "stale",
+      "reportsTo": "orbit"
+    },
+    {
+      "id": "dusty",
+      "name": "Dusty",
+      "dept": "closet",
+      "label": "Dusty",
+      "role": "Retired office assistant",
+      "avatar": {
+        "color": "#89d4a6",
+        "accessory": "cap"
+      },
+      "demoState": "archived",
+      "archived": true
+    }
+  ]
+}
