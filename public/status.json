@@ -1,0 +1,184 @@
+{
+  "records": [
+    {
+      "agent": "alex",
+      "state": "waiting",
+      "message": "Ready for a decision",
+      "publicMessage": "Ready for a decision",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "waiting",
+          "message": "Ready for a decision",
+          "publicMessage": "Ready for a decision",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "orbit",
+      "state": "working",
+      "message": "Working through the next milestone",
+      "publicMessage": "Working through the next milestone",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "working",
+          "message": "Working through the next milestone",
+          "publicMessage": "Working through the next milestone",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "patch",
+      "state": "working",
+      "message": "Working through the next milestone",
+      "publicMessage": "Working through the next milestone",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "working",
+          "message": "Working through the next milestone",
+          "publicMessage": "Working through the next milestone",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "pixel",
+      "state": "done",
+      "message": "Finished a first pass",
+      "publicMessage": "Finished a first pass",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "done",
+          "message": "Finished a first pass",
+          "publicMessage": "Finished a first pass",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "sage",
+      "state": "done",
+      "message": "Finished a first pass",
+      "publicMessage": "Finished a first pass",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "done",
+          "message": "Finished a first pass",
+          "publicMessage": "Finished a first pass",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "echo",
+      "state": "waiting",
+      "message": "Ready for a decision",
+      "publicMessage": "Ready for a decision",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "waiting",
+          "message": "Ready for a decision",
+          "publicMessage": "Ready for a decision",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "reel",
+      "state": "working",
+      "message": "Working through the next milestone",
+      "publicMessage": "Working through the next milestone",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "working",
+          "message": "Working through the next milestone",
+          "publicMessage": "Working through the next milestone",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "ink",
+      "state": "done",
+      "message": "Finished a first pass",
+      "publicMessage": "Finished a first pass",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "done",
+          "message": "Finished a first pass",
+          "publicMessage": "Finished a first pass",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "quill",
+      "state": "idle",
+      "message": "Ready for the next assignment",
+      "publicMessage": "Ready for the next assignment",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "idle",
+          "message": "Ready for the next assignment",
+          "publicMessage": "Ready for the next assignment",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "ledger",
+      "state": "blocked",
+      "message": "A dependency needs attention",
+      "publicMessage": "A dependency needs attention",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "blocked",
+          "message": "A dependency needs attention",
+          "publicMessage": "A dependency needs attention",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "ticker",
+      "state": "working",
+      "message": "Working through the next milestone",
+      "publicMessage": "Working through the next milestone",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "working",
+          "message": "Working through the next milestone",
+          "publicMessage": "Working through the next milestone",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "agent": "dusty",
+      "state": "archived",
+      "message": "Desk retired",
+      "publicMessage": "Desk retired",
+      "updatedAt": "2026-12-14T17:00:00.000Z",
+      "events": [
+        {
+          "state": "archived",
+          "message": "Desk retired",
+          "publicMessage": "Desk retired",
+          "updatedAt": "2026-12-14T17:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

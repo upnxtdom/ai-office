@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { displayStateSchema, type Agent, type DisplayState, type OfficeConfig } from './config/schema'
-import { seedDemo } from './lib/demo'
+import { useStatus } from './lib/useStatus'
 import { displayState, stateInfo } from './lib/status'
 import { officeClock, openDuration } from './lib/time'
 import { Card, type DeskSelection } from './office/Card'
@@ -31,7 +31,6 @@ function chooseDay(value: string | null, hour: number) {
 
 export function App({ config }: { config: OfficeConfig }) {
   const [now, setNow] = useState(Date.now)
-  const [records] = useState(() => seedDemo(config))
   const [view, setView] = useState<View>('Floor')
   const [selection, setSelection] = useState<DeskSelection>()
   const [search, setSearch] = useState('')
@@ -43,6 +42,8 @@ export function App({ config }: { config: OfficeConfig }) {
   const [fun, setFun] = useState<FunEvent>()
   const timer = useRef<number>(undefined)
   const speed = query().get('speed') === '2' ? 2 : 1
+  const demo = query().get('demo') === '1'
+  const { records, pulses, source } = useStatus(config, demo, speed)
   const { timezone, name } = config.office
   const clock = officeClock(now, timezone)
   const day = chooseDay(light, clock.hour)
@@ -93,7 +94,7 @@ export function App({ config }: { config: OfficeConfig }) {
   return <div className={`shell${recording ? ' recording' : ''}`}>
     <TopBar name={name} view={view} onView={changeView} night={!day} onLight={() => { setLight(day ? 'night' : 'day'); updateQuery('time', day ? 'night' : 'day') }}
       recording={recording} onRecording={toggleRec} done={Object.values(states).filter(state => state === 'done').length}
-      total={config.agents.length} demo time={clock.time} source="Live" />
+      total={config.agents.length} demo={demo} time={clock.time} source={source} />
     <main className="workspace">
       <div className="section-head">
         <div><p className="section-kicker"><span className="live-dot" />{view === 'Floor' ? 'TEAM STATUS' : 'AI OFFICE'}</p>
@@ -120,7 +121,7 @@ export function App({ config }: { config: OfficeConfig }) {
       {view === 'Floor' && <div className="workspace-grid">
         <div className="floor-main">
           {filtering && <p className="match-count" role="status">{matches.size ? `${matches.size} matching ${matches.size === 1 ? 'desk' : 'desks'}` : 'No desks match'}</p>}
-          <Floor config={config} states={states} pulses={{}} day={day} speed={speed} roomId={roomId} zoom={zoom} fun={fun}
+          <Floor config={config} states={states} pulses={pulses} day={day} speed={speed} roomId={roomId} zoom={zoom} fun={fun}
             filtering={filtering} match={matches} onZoom={zoomRoom}
             onOpen={(agent, event) => selectDesk(agent, event, true)} onHover={(agent, event) => selectDesk(agent, event, false)}
             onLeave={() => setSelection(previous => previous?.pinned ? previous : undefined)} />

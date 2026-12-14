@@ -13,7 +13,7 @@ export function TopBar({ name, view, onView, night, onLight, recording, onRecord
     <div className="top-actions">
       <span className="source-badge"><span className="live-dot" />{demo ? 'Demo' : source}</span>
       <button aria-label={night ? 'Switch to daylight' : 'Switch to night'} className="control light-button" onClick={onLight}><span aria-hidden="true">{night ? '☾' : '☀'}</span> <span>{time}</span></button>
-      <button className="control rec-button" aria-pressed={recording} onClick={onRecording}><span aria-hidden="true">●</span><span>{recording ? 'Recording' : 'Record mode'}</span></button>
+      <button className="control rec-button" aria-label="Recording mode" aria-pressed={recording} onClick={onRecording}><span aria-hidden="true">●</span><span>{recording ? 'Recording' : 'Record mode'}</span></button>
     </div>
     <div className="progress-ring" role="img" aria-label={`${done} of ${total} desks done`}
       style={{ '--progress': `${done / Math.max(1, total) * 100}%` } as React.CSSProperties}><span>{done}/{total}</span></div>
