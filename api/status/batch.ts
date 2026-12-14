@@ -1,1 +1,3 @@
-export { vercel as default } from "../../worker/vercel.ts";
+import { vercel } from "../../worker/vercel.ts";
+
+export default { fetch: vercel };

@@ -7,3 +7,5 @@
 - A recording mode with approved text and a scripted demo for filming.
 
 Start with the [README](https://github.com/upnxtdom/ai-office#readme) to run locally or choose a host. The project is licensed under MIT.
+
+For Vercel, use the Deploy with Vercel button in the README. It copies the default branch, which includes a post-release fix for the Vercel Node.js API routes.
